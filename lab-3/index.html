@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 | Simple Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="calculator">
+        <header>
+            <p class="lab-label">Ahmed's Calculator</p>
+            <h1>Simple Calculator</h1>
+            <p class="subtitle">doos 34an te7seb </p>
+        </header>
+
+        <section class="screen" aria-label="Calculator display">
+            <p id="calculation">Ready to calculate</p>
+            <output id="display" aria-live="polite" aria-atomic="true">0</output>
+        </section>
+
+        <div class="buttons" aria-label="Calculator buttons">
+            <button class="utility" data-action="clear">Clear</button>
+            <button class="utility" data-action="delete" aria-label="Delete last digit">Delete</button>
+            <button class="utility" data-action="sign" aria-label="Change sign">+/−</button>
+            <button class="operator" data-operator="/" aria-label="Divide">÷</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+            <button class="operator" data-operator="*" aria-label="Multiply">×</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button class="operator" data-operator="-" aria-label="Subtract">−</button>
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button class="operator" data-operator="+" aria-label="Add">+</button>
+
+            <button class="zero" data-number="0">0</button>
+            <button data-number="." aria-label="Decimal point">.</button>
+            <button class="equals" data-action="equals" aria-label="Equals">=</button>
+        </div>
+        <footer>Ahmed Youssef Haggag 24P0301</footer>
+    </main>
+</body>
+</html>

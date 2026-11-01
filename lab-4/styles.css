@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 40px 16px;
+    background: #edf3f8;
+    color: #24364b;
+    font-family: Arial, sans-serif;
+}
+
+.todo-app {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border-top: 6px solid #214e78;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px #24364b14;
+}
+
+.lab-label { color: #214e78; font-size: 13px; font-weight: bold; }
+h1 { margin: 10px 0; font-size: 30px; }
+.subtitle, .hint, footer { color: #556679; }
+.subtitle { margin-bottom: 28px; }
+label { display: block; margin-bottom: 8px; font-weight: bold; }
+.input-row { display: flex; gap: 10px; }
+
+input[type="text"] {
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9caebe;
+    border-radius: 6px;
+    font: inherit;
+}
+
+button {
+    min-height: 42px;
+    padding: 9px 13px;
+    border: 1px solid #c2cfdb;
+    border-radius: 6px;
+    background: #f4f7fa;
+    color: #24364b;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover { background: #e4edf5; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #187e9a; outline-offset: 3px; }
+.primary { background: #14796e; color: white; border-color: #14796e; white-space: nowrap; }
+.primary:hover { background: #0d6259; }
+.filters { display: flex; gap: 8px; margin-top: 24px; }
+.filters [aria-pressed="true"] { background: #214e78; color: white; border-color: #214e78; }
+.hint { font-size: 13px; line-height: 1.6; }
+#task-list { list-style: none; margin: 0; padding: 0; }
+.task { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #e1e8ee; }
+.task input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; accent-color: #14796e; }
+.task-text { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; font-weight: normal; line-height: 1.5; }
+.completed .task-text { text-decoration: line-through; color: #627080; }
+.task button { font-size: 13px; }
+.danger { color: #a22c35; }
+.edit-form { display: flex; flex: 1; flex-wrap: wrap; gap: 8px; }
+.edit-form input { flex: 1 1 180px; }
+#empty-message { text-align: center; color: #556679; padding: 28px 0; }
+.list-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+#task-count { font-size: 14px; white-space: nowrap; }
+.clear-actions { display: flex; gap: 8px; }
+.clear-actions button { font-size: 13px; }
+#message { min-height: 20px; color: #214e78; font-size: 14px; }
+footer { text-align: center; font-size: 12px; margin-top: 24px; }
+
+@media (max-width: 480px) {
+    body { padding: 20px 12px; }
+    .todo-app { padding: 20px 16px; }
+    h1 { font-size: 26px; }
+    .list-footer { align-items: flex-start; flex-direction: column; }
+    .task { gap: 7px; }
+    .task button { padding: 8px; }
+}

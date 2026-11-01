@@ -1,0 +1,146 @@
+ {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    background-color: #eaf1f5;
+    color: #22394b;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    background-color: white;
+    border: 1px solid #d6e3e9;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #22394b12;
+}
+
+.lab-label {
+    margin: 0 0 10px;
+    color: #226a81;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.subtitle {
+    margin: 10px 0 24px;
+    color: #647785;
+    font-size: 14px;
+}
+
+.screen {
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 112px;
+    background-color: #22394b;
+    color: white;
+    border-radius: 12px;
+    text-align: right;
+}
+
+#calculation {
+    min-height: 16px;
+    margin: 0 0 12px;
+    color: #c0d3dd;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#display {
+    display: block;
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Four columns keep the keypad simple and evenly spaced. */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+button {
+    min-height: 56px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f0f4f7;
+    color: #22394b;
+    font: inherit;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.94);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 3px solid #1f718f;
+    outline-offset: 3px;
+}
+
+.utility {
+    background-color: #e6edf2;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.operator {
+    background-color: #d9edf4;
+    color: #165e78;
+}
+
+.equals {
+    background-color: #147d73;
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.hint, footer {
+    text-align: center;
+    color: #647785;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.hint {
+    margin: 20px 0 14px;
+}
+
+footer {
+    border-top: 1px solid #e6edf2;
+    padding-top: 14px;
+}
+
+@media (max-width: 360px) {
+    .calculator {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}

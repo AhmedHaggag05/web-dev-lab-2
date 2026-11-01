@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["ES2017", "DOM"],
+    "strict": true,
+    "noEmitOnError": true,
+    "sourceMap": false,
+    "declaration": false,
+    "removeComments": false
+  },
+  "files": ["app.ts"]
+}

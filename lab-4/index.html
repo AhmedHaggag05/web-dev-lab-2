@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4 | To-do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="todo-app">
+        <header>
+            <p class="lab-label">CSE343 · Lab 4</p>
+            <h1>My To-do List</h1>
+            <p class="subtitle">One task at a time.</p>
+        </header>
+
+        <form id="task-form">
+            <label for="task-input">New task</label>
+            <div class="input-row">
+                <input id="task-input" type="text" placeholder="What needs doing?" maxlength="150" required>
+                <button class="primary" type="submit">Add task</button>
+            </div>
+        </form>
+
+        <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <p class="hint">Double-click a task or use Edit. Enter saves; Escape cancels.</p>
+        <ul id="task-list" aria-label="Tasks"></ul>
+        <p id="empty-message">No tasks yet. Add your first task above.</p>
+
+        <div class="list-footer">
+            <p id="task-count" role="status">0 items left</p>
+            <div class="clear-actions">
+                <button id="clear-completed" type="button">Clear completed</button>
+                <button id="clear-all" class="danger" type="button">Clear all</button>
+            </div>
+        </div>
+        <p id="message" role="status"></p>
+        <footer>Ahmed Youssef Haggag · 24P0301</footer>
+    </main>
+</body>
+</html>
