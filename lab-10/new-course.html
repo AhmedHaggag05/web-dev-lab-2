@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add a course</title>
+    <style>
+        :root { font: 100%/1.5 system-ui, sans-serif; color-scheme: light dark; }
+        main { max-inline-size: 32rem; margin: 2rem auto; padding-inline: 1rem; }
+        label { display: grid; gap: .25rem; margin-block: .75rem; }
+        input, textarea, button { font: inherit; padding: .5rem; }
+        textarea { resize: vertical; }
+        button { margin-block-start: .5rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Add a course</h1>
+        <form action="/courses" method="post">
+            <label>Title <input name="title" required></label>
+            <label>Description <textarea name="description" rows="3" required></textarea></label>
+            <label>Instructor name <input name="instructorName" required></label>
+            <label>Category <input name="category" required></label>
+            <label>Price <input name="price" type="number" min="0" step="any" required></label>
+            <button type="submit">Save course</button>
+            <p role="status" id="status"></p>
+        </form>
+        <p><a href="/courses">View courses</a></p>
+    </main>
+    <script>
+        const form = document.querySelector('form');
+        const status = document.querySelector('#status');
+        const button = form.querySelector('button');
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const course = Object.fromEntries(new FormData(form));
+            course.price = Number(course.price);
+            button.disabled = true;
+            status.textContent = 'Saving course…';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(course)
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    status.textContent = result.error;
+                    return;
+                }
+
+                form.reset();
+                status.textContent = 'Course saved. Select View courses to see it in the list.';
+            } catch {
+                status.textContent = 'Could not reach the course API. Check that the server is running and try again.';
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
