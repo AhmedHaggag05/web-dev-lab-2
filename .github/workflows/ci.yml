@@ -31,17 +31,18 @@ jobs:
           docker compose up -d --wait mongo
           docker run -d --rm --name lab-10-api --network lab-10_default -p 5000:5000 \
             -e MONGO_URI=mongodb://mongo:27017/cse343_lab10 lab-10-api
-          curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://localhost:5000/api/health
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors http://localhost:5000/api/health
           docker rm -f lab-10-api
       - name: Run both services with Compose
         run: |
           docker compose up --build -d --wait
-          curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://localhost:5000/api/health
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors http://localhost:5000/api/health
           curl -fsS http://localhost:5000/courses
       - name: Clean up the test containers
         if: always()
         run: |
           if docker container inspect lab-10-api >/dev/null 2>&1; then
+            docker logs lab-10-api
             docker rm -f lab-10-api
           fi
           docker compose down -v
